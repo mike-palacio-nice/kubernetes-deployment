@@ -38,6 +38,8 @@ gluetun:
     FIREWALL_INPUT_PORTS: "8080"
     FIREWALL_VPN_INPUT_PORTS: "16793,6881"
     UPDATER_PERIOD: 24h
+    ## Pod overlay MTU is below 1500; OpenVPN at 1500 blackholes HTTPS.
+    OPENVPN_MSSFIX: "1360"
     SHADOWSOCKS: "on"
     HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE: '{"auth":"none"}'
   securityContext:
