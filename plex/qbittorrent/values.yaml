@@ -35,10 +35,6 @@ gluetun:
   env:
     TZ: UTC
     VPN_SERVICE_PROVIDER: private internet access
-    ## UDP tunnels finish the handshake and then drop HTTPS. Use TCP instead.
-    OPENVPN_PROTOCOL: tcp
-    ## Temporary: confirm whether the kill switch is what drops HTTPS after the handshake.
-    FIREWALL_ENABLED_DISABLING_IT_SHOOTS_YOU_IN_YOUR_FOOT: "off"
     ## DoT to Cloudflare was hanging after the tunnel came up. DoH uses 443.
     DNS_UPSTREAM_RESOLVER_TYPE: doh
     FIREWALL_INPUT_PORTS: "8080"
