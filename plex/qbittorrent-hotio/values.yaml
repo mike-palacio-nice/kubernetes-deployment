@@ -1,0 +1,99 @@
+fullnameOverride: qbittorrent-hotio
+
+namespace: plex
+
+replicaCount: 1
+
+## Same secret the Gluetun chart uses. Keys are the PIA username and password.
+pia:
+  secretName: openvpn
+  usernameKey: username
+  passwordKey: password
+  ## Optional PIA WireGuard region id. Leave empty to let hotio pick one.
+  ## The list is written to /config/wireguard after the first start.
+  preferredRegion: ""
+
+image:
+  repository: ghcr.io/hotio/qbittorrent
+  tag: latest
+  pullPolicy: IfNotPresent
+
+env:
+  PUID: "65534"
+  PGID: "65534"
+  UMASK: "002"
+  TZ: Etc/UTC
+  WEBUI_PORTS: "8080/tcp"
+  LIBTORRENT: v1
+  VPN_ENABLED: "true"
+  VPN_CONF: wg0
+  VPN_PROVIDER: pia
+  ## LAN that is allowed to open the Web UI. Do not set this to the pod CIDR.
+  VPN_LAN_NETWORK: 192.168.1.0/24
+  VPN_AUTO_PORT_FORWARD: "true"
+  VPN_PIA_PORT_FORWARD_PERSIST: "true"
+
+webuiPort: 8080
+
+securityContext:
+  allowPrivilegeEscalation: true
+  privileged: true
+  readOnlyRootFilesystem: false
+  runAsNonRoot: false
+  runAsUser: 0
+  capabilities:
+    add:
+      - NET_ADMIN
+
+resources:
+  requests:
+    memory: 200Mi
+    cpu: "0.5"
+  limits:
+    memory: 500Mi
+    cpu: "1.0"
+
+persistence:
+  claimName: plex-pvc
+  config:
+    mountPath: /config
+    ## Separate from the linuxserver qBittorrent config on subPath qbittorrent.
+    subPath: qbittorrent-hotio
+  downloads:
+    ## hotio stores downloads under /data. Same media tree as the Gluetun chart.
+    mountPath: /data
+    subPath: media
+
+deployment:
+  strategy:
+    type: Recreate
+  dnsPolicy: ClusterFirst
+  terminationGracePeriodSeconds: 30
+  podSecurityContext:
+    fsGroup: 65534
+    fsGroupChangePolicy: Always
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 8080
+  ## 30002 is the Gluetun qBittorrent service. This chart uses a different node port.
+  nodePort: 30012
+  protocol: TCP
+  name: http
+
+ingress:
+  enabled: false
+  resourceName: qbittorrent-hotio
+  className: nginx
+  annotations: {}
+  path: /
+  pathType: Prefix
+  hosts: []
+  tls:
+    enabled: false
+    secretName: secure-tls
+
+nodeSelector: {}
+affinity: {}
+tolerations: []

@@ -4,7 +4,7 @@ fullnameOverride: qbittorrent-gluetun
 
 namespace: plex
 
-replicaCount: 1
+replicaCount: 0
 
 ## Preferred VPN regions for Gluetun (comma-joined into SERVER_REGIONS). Must match provider names
 ## (e.g. PIA). Omit all regions by setting serverRegions: [] and leaving gluetun.serverRegions unset.
