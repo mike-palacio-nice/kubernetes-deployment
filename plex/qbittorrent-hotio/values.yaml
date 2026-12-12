@@ -35,9 +35,10 @@ env:
 
 webuiPort: 8080
 
+## hotio refuses to start WireGuard when the container is privileged.
 securityContext:
   allowPrivilegeEscalation: true
-  privileged: true
+  privileged: false
   readOnlyRootFilesystem: false
   runAsNonRoot: false
   runAsUser: 0
