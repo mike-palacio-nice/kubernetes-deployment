@@ -76,9 +76,8 @@ qbittorrent:
     periodSeconds: 10
   livenessProbe:
     initialDelaySeconds: 60
-    # 6 failures × 30s: restart about 3 minutes after the torrent stays in metaDL or stalledDL
-    failureThreshold: 6
-    periodSeconds: 30
+    failureThreshold: 5
+    periodSeconds: 60
     timeoutSeconds: 10
   resources:
     requests:
