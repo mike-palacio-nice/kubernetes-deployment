@@ -30,7 +30,8 @@ gluetun:
   serverRegions: "US West"
   image:
     repository: ghcr.io/qdm12/gluetun
-    tag: v3
+    ## v3.41.2 shortened small external calls to 5s. v3.41.1 is the release before that.
+    tag: v3.41.1
     pullPolicy: IfNotPresent
   env:
     TZ: UTC
