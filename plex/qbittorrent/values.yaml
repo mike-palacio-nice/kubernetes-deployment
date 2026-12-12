@@ -30,8 +30,8 @@ gluetun:
   serverRegions: "US West"
   image:
     repository: ghcr.io/qdm12/gluetun
-    ## v3.41.2 shortened small external calls to 5s. v3.41.1 is the release before that.
-    tag: v3.41.1
+    ## v3.41.1 never completes the PIA handshake on UDP 1197.
+    tag: v3.41.3
     pullPolicy: IfNotPresent
   env:
     TZ: UTC
