@@ -22,20 +22,6 @@ spec:
         app: {{ include "qbittorrent-gluetun.name" . }}
         release: {{ .Release.Name }}
     spec:
-      initContainers:
-        - name: disable-rp-filter
-          image: busybox:1.36
-          command: ["sh", "-c"]
-          args:
-            - |
-              sysctl -w net.ipv4.conf.all.rp_filter=0
-              sysctl -w net.ipv4.conf.default.rp_filter=0
-              sysctl -w net.ipv4.conf.eth0.rp_filter=0
-              sysctl -w net.ipv4.conf.all.src_valid_mark=1
-          securityContext:
-            privileged: true
-            runAsNonRoot: false
-            runAsUser: 0
     # TODO: mount a configmap to the region.env file and then pass it into the main container as an env var instead of using an init container to write it to a shared volume
       # initContainers:
       #   - name: pick-region
