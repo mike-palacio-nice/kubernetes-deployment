@@ -1,0 +1,64 @@
+## media.listenarr.values.yml
+replicaCount: 1
+
+image:
+  repository: "ghcr.io/listenarrs/listenarr"
+  tag: canary-1.11.3
+  pullPolicy: IfNotPresent
+
+env:
+  - name: PUID
+    value: "65534"
+  - name: PGID
+    value: "65534"
+  - name: UMASK
+    value: "022"
+  - name: LISTENARR_PUBLIC_URL
+    value: "https://listenarr.palacpl.us"
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 4545
+  nodePort: 30454
+
+ingress:
+  enabled: true
+  annotations:
+    kubernetes.io/ingress.class: "nginx"
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    external-dns.alpha.kubernetes.io/hostname: listenarr.palacpl.us
+    external-dns.alpha.kubernetes.io/ttl: "120" #optional
+    external-dns.alpha.kubernetes.io/cloudflare-proxied: "false"
+  pathType: Prefix
+  hosts:
+    - host: listenarr.palacpl.us
+      path: "/"
+  tls:
+    enabled: true
+    secretName: secure-tls
+
+volumes:
+  - name: plex-pvc
+    persistentVolumeClaim:
+      claimName: plex-pvc # PersistentVolumeClaim created earlier
+
+volumeMounts:
+  - name: plex-pvc
+    mountPath: "/app/config"
+    subPath: Listenarr
+  - name: plex-pvc
+    mountPath: "/downloads"
+    subPath: media # Path where Listenarr picks up downloaded audiobooks
+  - name: plex-pvc
+    mountPath: "/audiobooks"
+    subPath: "library/audiobooks" # Path where Listenarr moves and renames audiobooks
+
+resources:
+  requests:
+    memory: 150Mi
+    cpu: 0.1
+  limits:
+    memory: 1Gi
+    cpu: 0.5
