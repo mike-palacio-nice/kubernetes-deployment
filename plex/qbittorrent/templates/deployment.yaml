@@ -99,10 +99,13 @@ spec:
                 - /bin/sh
                 - -c
                 - |
-                  endpoint="http://localhost:{{ .Values.qbittorrent.webuiPort }}/api/v2/torrents/info?filter=stalled_downloading"
+                  endpoint="http://localhost:{{ .Values.qbittorrent.webuiPort }}/api/v2/torrents/info"
                   response=$(curl -s -o /dev/null -w "%{http_code}" "$endpoint")
                   body=$(curl -s "$endpoint")
-                  if [ "$response" -eq 200 ] && [ "$(echo "$body" | jq -e '. | length == 0')" = "true" ]; then
+                  # stalledDL = stalled downloading; metaDL = downloading metadata.
+                  # The WebAPI filter list has no metadata filter, so select both states.
+                  stuck=$(echo "$body" | jq -e '[.[] | select(.state == "stalledDL" or .state == "metaDL")] | length == 0')
+                  if [ "$response" -eq 200 ] && [ "$stuck" = "true" ]; then
                     exit 0
                   else
                     exit 1
