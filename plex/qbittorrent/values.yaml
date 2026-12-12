@@ -27,7 +27,7 @@ openvpn:
 gluetun:
   ## Optional: set SERVER_REGIONS verbatim (comma-separated). If empty, serverRegions list is joined.
   # serverRegions: "US Chicago, US West"
-  serverRegions: ""
+  serverRegions: "US Chicago"
   image:
     repository: ghcr.io/qdm12/gluetun
     tag: v3
