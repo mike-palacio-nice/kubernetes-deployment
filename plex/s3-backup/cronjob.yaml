@@ -55,6 +55,10 @@ spec:
               subPath: sonarr
               readOnly: true
             - name: plex-pvc
+              mountPath: /backup/listenarr
+              subPath: Listenarr
+              readOnly: true
+            - name: plex-pvc
               mountPath: /backup/qbittorrent
               subPath: qbittorrent
               readOnly: true
