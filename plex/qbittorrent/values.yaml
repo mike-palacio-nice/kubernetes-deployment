@@ -35,6 +35,8 @@ gluetun:
   env:
     TZ: UTC
     VPN_SERVICE_PROVIDER: private internet access
+    ## DoT to Cloudflare was hanging after the tunnel came up. DoH uses 443.
+    DNS_UPSTREAM_RESOLVER_TYPE: doh
     FIREWALL_INPUT_PORTS: "8080"
     FIREWALL_VPN_INPUT_PORTS: "16793,6881"
     UPDATER_PERIOD: 24h
