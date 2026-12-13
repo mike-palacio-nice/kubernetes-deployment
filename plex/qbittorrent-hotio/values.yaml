@@ -11,7 +11,7 @@ pia:
   passwordKey: password
   ## Optional PIA WireGuard region id. Leave empty to let hotio pick one.
   ## The list is written to /config/wireguard after the first start.
-  preferredRegion: "us_south_west"
+  preferredRegion: ""
 
 image:
   repository: ghcr.io/hotio/qbittorrent
