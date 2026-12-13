@@ -28,8 +28,9 @@ env:
   VPN_ENABLED: "true"
   VPN_CONF: wg0
   VPN_PROVIDER: pia
-  ## LAN that is allowed to open the Web UI. Do not set this to the pod CIDR.
-  VPN_LAN_NETWORK: 192.168.1.0/24
+  ## Networks allowed to open WEBUI_PORTS. The LAN is for the browser.
+  ## 10.244.0.0/16 is the cluster pod CIDR, so Listenarr can reach this Service.
+  VPN_LAN_NETWORK: 192.168.1.0/24,10.244.0.0/16
   VPN_AUTO_PORT_FORWARD: "true"
   VPN_PIA_PORT_FORWARD_PERSIST: "true"
 
