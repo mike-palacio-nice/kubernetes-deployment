@@ -41,9 +41,19 @@ webuiPort: 8080
 ## qBittorrent listens on 8080. That mismatch otherwise returns "Unauthorized".
 config:
   qBittorrent.conf: |
+    [BitTorrent]
+    Session\Port=58108
+    Session\QueueingSystemEnabled=false
+    Session\SSL\Port=36001
+
+    [LegalNotice]
+    Accepted=true
+
+    [Meta]
+    MigrationVersion=12
+
     [Preferences]
     WebUI\HostHeaderValidation=false
-    Downloads\SavePath=/data
 
 ## hotio refuses to start WireGuard when the container is privileged.
 securityContext:
