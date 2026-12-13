@@ -72,8 +72,8 @@ persistence:
     ## Separate from the linuxserver qBittorrent config on subPath qbittorrent.
     subPath: qbittorrent-hotio
   downloads:
-    ## hotio stores downloads under /data. Same media tree as the Gluetun chart.
-    mountPath: /data
+    ## Same path Radarr, Sonarr, and Listenarr use for this volume.
+    mountPath: /downloads
     subPath: media
 
 deployment:
