@@ -35,6 +35,16 @@ env:
 
 webuiPort: 8080
 
+startupProbe:
+  initialDelaySeconds: 30
+  failureThreshold: 10
+  periodSeconds: 10
+livenessProbe:
+  initialDelaySeconds: 60
+  failureThreshold: 5
+  periodSeconds: 60
+  timeoutSeconds: 10
+
 ## Mounted over /config/config/qBittorrent.conf. This file is the whole config
 ## qBittorrent loads, and the mount is read-only, so Web UI edits do not persist.
 ## This build reads host-header and CSRF settings from [WebUI], not [Preferences].

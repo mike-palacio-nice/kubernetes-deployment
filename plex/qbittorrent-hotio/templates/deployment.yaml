@@ -52,6 +52,31 @@ spec:
               protocol: TCP
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
+          startupProbe:
+            {{- toYaml .Values.startupProbe | nindent 12 }}
+            tcpSocket:
+              port: {{ .Values.webuiPort }}
+          livenessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  endpoint="http://localhost:{{ .Values.webuiPort }}/api/v2/torrents/info"
+                  response=$(curl -s -o /dev/null -w "%{http_code}" "$endpoint")
+                  body=$(curl -s "$endpoint")
+                  # stalledDL = stalled downloading; metaDL = downloading metadata.
+                  # The WebAPI filter list has no metadata filter, so select both states.
+                  stuck=$(echo "$body" | jq -e '[.[] | select(.state == "stalledDL" or .state == "metaDL")] | length == 0')
+                  if [ "$response" -eq 200 ] && [ "$stuck" = "true" ]; then
+                    exit 0
+                  else
+                    exit 1
+                  fi
+            initialDelaySeconds: {{ .Values.livenessProbe.initialDelaySeconds }}
+            failureThreshold: {{ .Values.livenessProbe.failureThreshold }}
+            periodSeconds: {{ .Values.livenessProbe.periodSeconds }}
+            timeoutSeconds: {{ .Values.livenessProbe.timeoutSeconds }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           volumeMounts:
