@@ -61,7 +61,6 @@ config:
     HostHeaderValidation=false
     LocalHostAuth=false
     MaxAuthenticationFailCount=288
-    Password_PBKDF2="@ByteArray(KqAhfJTNnYQqi303sfzrIQ==:SU+GG+5XMfY2Q5n0ZpCpJebwoJScZOLwH0QBQ7Sj9z2iIHJ5qpq7R9/P5MY+uqa0DX6ufMkKe7wYUNNHpV6Sfg==)"
     ServerDomains=*
 
 ## hotio refuses to start WireGuard when the container is privileged.
