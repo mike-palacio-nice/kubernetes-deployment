@@ -35,6 +35,16 @@ env:
 
 webuiPort: 8080
 
+## Mounted over /config/config/qBittorrent.conf. This file is the whole config
+## qBittorrent loads, and the mount is read-only, so Web UI edits do not persist.
+## HostHeaderValidation is off because the browser uses node port 30012 while
+## qBittorrent listens on 8080. That mismatch otherwise returns "Unauthorized".
+config:
+  qBittorrent.conf: |
+    [Preferences]
+    WebUI\HostHeaderValidation=false
+    Downloads\SavePath=/data
+
 ## hotio refuses to start WireGuard when the container is privileged.
 securityContext:
   allowPrivilegeEscalation: true
