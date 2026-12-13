@@ -41,6 +41,15 @@ webuiPort: 8080
 ## The browser uses node port 30012 while qBittorrent listens on 8080.
 config:
   qBittorrent.conf: |
+    [Application]
+    FileLogger\Age=10
+    FileLogger\AgeType=0
+    FileLogger\Backup=true
+    FileLogger\DeleteOld=true
+    FileLogger\Enabled=true
+    FileLogger\MaxSizeBytes=66560
+    FileLogger\Path=/config/logs
+
     [BitTorrent]
     Session\Port=58108
     Session\QueueingSystemEnabled=false
