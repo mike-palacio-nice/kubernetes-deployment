@@ -25,6 +25,13 @@ spec:
         - name: qbittorrent
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ## A container restart keeps the pod network namespace, including wg0.
+          ## Hotio exits if that interface already exists, so remove it before /init.
+          command: ["bash", "-c"]
+          args:
+            - |
+              ip link delete {{ .Values.env.VPN_CONF }} >/dev/null 2>&1 || true
+              exec /init
           env:
           {{- range $k, $v := .Values.env }}
             - name: {{ $k }}
