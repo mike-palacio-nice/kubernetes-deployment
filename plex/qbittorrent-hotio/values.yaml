@@ -45,43 +45,6 @@ livenessProbe:
   periodSeconds: 60
   timeoutSeconds: 10
 
-## Mounted over /config/config/qBittorrent.conf. This file is the whole config
-## qBittorrent loads, and the mount is read-only, so Web UI edits do not persist.
-## This build reads host-header and CSRF settings from [WebUI], not [Preferences].
-## The browser uses node port 30012 while qBittorrent listens on 8080.
-config:
-  qBittorrent.conf: |
-    [Application]
-    FileLogger\Age=10
-    FileLogger\AgeType=0
-    FileLogger\Backup=true
-    FileLogger\DeleteOld=true
-    FileLogger\Enabled=true
-    FileLogger\MaxSizeBytes=66560
-    FileLogger\Path=/config/logs
-
-    [BitTorrent]
-    Session\Port=58108
-    Session\QueueingSystemEnabled=false
-    Session\SSL\Port=36001
-
-    [LegalNotice]
-    Accepted=true
-
-    [Meta]
-    MigrationVersion=12
-
-    [WebUI]
-    Address=*
-    AuthSubnetWhitelist=192.168.1.0/24
-    AuthSubnetWhitelistEnabled=true
-    BanDuration=0
-    CSRFProtection=false
-    HostHeaderValidation=false
-    LocalHostAuth=false
-    MaxAuthenticationFailCount=288
-    ServerDomains=*
-
 ## hotio refuses to start WireGuard when the container is privileged.
 securityContext:
   allowPrivilegeEscalation: true

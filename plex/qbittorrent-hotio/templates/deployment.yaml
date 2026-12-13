@@ -20,8 +20,6 @@ spec:
       labels:
         app: {{ include "qbittorrent-hotio.name" . }}
         release: {{ .Release.Name }}
-      annotations:
-        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
     spec:
       containers:
         - name: qbittorrent
@@ -86,10 +84,6 @@ spec:
             - name: plex-media
               mountPath: {{ .Values.persistence.downloads.mountPath }}
               subPath: {{ .Values.persistence.downloads.subPath }}
-            - name: qbittorrent-config
-              mountPath: /config/config/qBittorrent.conf
-              subPath: qBittorrent.conf
-              readOnly: true
       dnsPolicy: {{ .Values.deployment.dnsPolicy }}
       restartPolicy: Always
       securityContext:
@@ -99,10 +93,6 @@ spec:
         - name: plex-media
           persistentVolumeClaim:
             claimName: {{ .Values.persistence.claimName }}
-        - name: qbittorrent-config
-          configMap:
-            name: {{ include "qbittorrent-hotio.fullname" . }}
-            defaultMode: 0644
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
