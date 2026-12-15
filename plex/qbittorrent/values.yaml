@@ -46,6 +46,8 @@ gluetun:
     ## Control server is only reachable inside the pod. This lets local wget calls through.
     HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE: '{"auth":"none"}'
     UPDATER_PERIOD: 24h
+    ## Accept a server-list update when at least half of the built-in servers are found.
+    UPDATER_MIN_RATIO: "0.5"
     SHADOWSOCKS: "on"
   securityContext:
     allowPrivilegeEscalation: true
