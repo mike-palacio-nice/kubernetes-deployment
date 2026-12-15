@@ -37,10 +37,12 @@ env:
 webuiPort: 8080
 
 startupProbe:
+  enabled: true
   initialDelaySeconds: 30
   failureThreshold: 10
   periodSeconds: 10
 livenessProbe:
+  enabled: false
   initialDelaySeconds: 60
   failureThreshold: 5
   periodSeconds: 60
