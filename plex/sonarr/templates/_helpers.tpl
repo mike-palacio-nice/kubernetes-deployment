@@ -30,3 +30,20 @@ Create chart name and version as used by the chart label.
 {{- define "sonarr.chart" -}}
 {{- printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
+
+{{/*
+Postgres container security context (matches Sonarr PUID/PGID on shared plex-pvc).
+*/}}
+{{- define "sonarr.postgres.securityContext" -}}
+runAsUser: {{ .Values.postgres.puid }}
+runAsGroup: {{ .Values.postgres.pgid }}
+runAsNonRoot: true
+{{- end -}}
+
+{{/*
+Pod security context when postgres shares plex-pvc with Sonarr.
+*/}}
+{{- define "sonarr.postgres.podSecurityContext" -}}
+fsGroup: {{ .Values.postgres.pgid }}
+fsGroupChangePolicy: OnRootMismatch
+{{- end -}}
