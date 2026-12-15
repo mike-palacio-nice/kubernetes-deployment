@@ -37,6 +37,10 @@ gluetun:
     VPN_SERVICE_PROVIDER: private internet access
     FIREWALL_INPUT_PORTS: "8080"
     FIREWALL_VPN_INPUT_PORTS: "16793,6881"
+    ## Pod and service CIDRs so CoreDNS (10.96.0.10) is reachable outside the tunnel.
+    FIREWALL_OUTBOUND_SUBNETS: "10.244.0.0/16,10.96.0.0/12"
+    ## Plain DNS; DoT to Cloudflare was timing out and restarting the VPN.
+    DNS_UPSTREAM_RESOLVER_TYPE: plain
     UPDATER_PERIOD: 24h
     SHADOWSOCKS: "on"
   securityContext:
