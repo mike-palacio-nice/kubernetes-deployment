@@ -37,7 +37,7 @@ env:
 webuiPort: 8080
 
 startupProbe:
-  enabled: true
+  enabled: false
   initialDelaySeconds: 30
   failureThreshold: 10
   periodSeconds: 10
