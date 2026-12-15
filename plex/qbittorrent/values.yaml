@@ -40,7 +40,9 @@ gluetun:
     ## Pod and service CIDRs so CoreDNS (10.96.0.10) is reachable outside the tunnel.
     FIREWALL_OUTBOUND_SUBNETS: "10.244.0.0/16,10.96.0.0/12"
     ## Plain DNS; DoT to Cloudflare was timing out and restarting the VPN.
+    ## Provider names are not expanded for plain mode, so these must be IPv4 addresses.
     DNS_UPSTREAM_RESOLVER_TYPE: plain
+    DNS_UPSTREAM_RESOLVERS: "1.1.1.1,1.0.0.1"
     UPDATER_PERIOD: 24h
     SHADOWSOCKS: "on"
   securityContext:
